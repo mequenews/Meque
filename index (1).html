@@ -1,0 +1,171 @@
+<!-- META AI CHAT -->
+
+<div class="meta-ai">
+
+    <div class="meta-header">
+        🤖 Meta AI
+    </div>
+
+    <div class="meta-messages" id="metaMessages">
+
+        <div class="ai-msg">
+            Olá 👋 eu sou a Meta AI, como posso ajudar?
+        </div>
+
+    </div>
+
+    <div class="meta-input">
+
+        <input 
+        type="text" 
+        id="metaInput" 
+        placeholder="Pergunte alguma coisa...">
+
+        <button onclick="sendMetaMessage()">
+            Enviar
+        </button>
+
+    </div>
+
+</div>
+
+<style>
+
+.meta-ai{
+    background:white;
+    margin-top:20px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.meta-header{
+    background:#1877f2;
+    color:white;
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.meta-messages{
+    padding:15px;
+    height:300px;
+    overflow-y:auto;
+    background:#f5f5f5;
+}
+
+.ai-msg{
+    background:#1877f2;
+    color:white;
+    padding:10px;
+    border-radius:15px;
+    margin-bottom:10px;
+    width:fit-content;
+    max-width:80%;
+}
+
+.user-msg{
+    background:#ff0066;
+    color:white;
+    padding:10px;
+    border-radius:15px;
+    margin-bottom:10px;
+    margin-left:auto;
+    width:fit-content;
+    max-width:80%;
+}
+
+.meta-input{
+    display:flex;
+    padding:10px;
+    background:white;
+}
+
+.meta-input input{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:#eee;
+    border-radius:20px;
+}
+
+.meta-input button{
+    margin-left:10px;
+    padding:12px 18px;
+    border:none;
+    background:#1877f2;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+</style>
+
+<script>
+
+function sendMetaMessage(){
+
+    let input = document.getElementById("metaInput");
+    let chat = document.getElementById("metaMessages");
+
+    let text = input.value;
+
+    if(text.trim() == "") return;
+
+    // mensagem do usuário
+
+    let userDiv = document.createElement("div");
+    userDiv.className = "user-msg";
+    userDiv.innerText = text;
+
+    chat.appendChild(userDiv);
+
+    // resposta automática
+
+    let aiDiv = document.createElement("div");
+    aiDiv.className = "ai-msg";
+
+    let resposta = "";
+
+    if(text.toLowerCase().includes("olá")){
+        resposta = "Olá 👋 como estás?";
+    }
+
+    else if(text.toLowerCase().includes("música")){
+        resposta = "🎵 Gostas de drill ou afrobeat?";
+    }
+
+    else if(text.toLowerCase().includes("foto")){
+        resposta = "📸 Você pode publicar fotos agora.";
+    }
+
+    else if(text.toLowerCase().includes("vídeo")){
+        resposta = "🎬 Poste vídeos e reels incríveis.";
+    }
+
+    else if(text.toLowerCase().includes("likes")){
+        resposta = "❤️ Você recebeu novos likes.";
+    }
+
+    else if(text.toLowerCase().includes("seguidores")){
+        resposta = "🚀 Sua conta está crescendo rápido.";
+    }
+
+    else{
+        resposta = "🤖 Meta AI: Ainda estou aprendendo.";
+    }
+
+    setTimeout(() => {
+
+        aiDiv.innerText = resposta;
+        chat.appendChild(aiDiv);
+
+        chat.scrollTop = chat.scrollHeight;
+
+    }, 800);
+
+    input.value = "";
+
+}
+
+</script>
